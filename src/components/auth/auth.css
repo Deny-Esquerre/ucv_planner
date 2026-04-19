@@ -1,0 +1,57 @@
+.auth-form {
+  width: 100%;
+}
+
+.auth-alert-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-alert-error {
+  margin-bottom: 16px; /* Solo ocupa espacio cuando hay un error visible */
+  background-color: #fff1f2;
+  color: var(--color-error);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 11px; /* Smaller */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+.auth-alert-error svg {
+  width: 14px;
+  height: 14px;
+}
+
+.forgot-password {
+  text-align: right;
+  margin-top: -6px;
+  margin-bottom: 20px;
+}
+
+.forgot-password a {
+  font-size: 11px; /* Smaller */
+  color: var(--color-surface-base);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.forgot-password a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.auth-actions {
+  margin-top: 24px; /* Margen entre la Contraseña y el botón Iniciar Sesión */
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}

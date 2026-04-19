@@ -1,0 +1,199 @@
+/* FLOATING LABEL INPUTS */
+.form-group-floating {
+  position: relative;
+  margin-bottom: 20px; /* Margen entre Usuario y Contraseña */
+  width: 100%;
+}
+
+.input-relative {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: #f7f9fa;
+  border-radius: 8px; /* Radio menor para verse proporcionado */
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.form-group-floating:focus-within .input-relative {
+  background-color: #ffffff;
+  border-color: var(--color-surface-base);
+  box-shadow: 0 0 0 3px rgba(0, 40, 85, 0.08);
+}
+
+.form-group-floating.has-error .input-relative {
+  border-color: var(--color-error);
+  background-color: #fffafb;
+  box-shadow: 0 0 0 3px rgba(196, 35, 52, 0.08);
+}
+
+.input-icon-left {
+  position: absolute;
+  left: 12px;
+  color: #9aa5b1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+.input-icon-left svg {
+  width: 16px;
+  height: 16px;
+}
+
+.form-group-floating:focus-within .input-icon-left {
+  color: var(--color-surface-base);
+}
+
+.form-input-floating {
+  width: 100%;
+  padding: 18px 12px 6px; /* Aún más reducido */
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  font-family: var(--font-family-primary);
+  font-size: 13px; /* Letra más pequeña */
+  color: var(--color-text-base);
+  font-weight: 600;
+  z-index: 1;
+}
+
+.form-input-floating.has-icon-left {
+  padding-left: 36px;
+}
+
+.form-input-floating:focus {
+  outline: none;
+}
+
+.form-input-floating:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.floating-label {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: #7b8794;
+  font-size: 13px;
+  pointer-events: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 2;
+}
+
+.floating-label.has-icon-left {
+  left: 36px;
+}
+
+/* When input is focused or has content */
+.floating-label.active {
+  top: 10px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #9aa5b1;
+  text-transform: uppercase;
+}
+
+.form-group-floating:focus-within .floating-label.active {
+  color: var(--color-surface-base);
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: #9aa5b1;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+  z-index: 2;
+}
+
+.password-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.password-toggle:hover {
+  color: var(--color-surface-base);
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  border-radius: 4px;
+}
+
+.form-error {
+  color: var(--color-error);
+  font-size: 11px;
+  margin-top: 4px;
+  font-weight: 600;
+  display: block;
+}
+
+/* Button component */
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 42px; /* Reducido considerablemente */
+  padding: 8px 16px;
+  background-color: #cbd5e1; 
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-family-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.5px;
+}
+
+.btn.btn-active {
+  background-color: var(--color-primary);
+  box-shadow: 0 4px 10px rgba(196, 35, 52, 0.2);
+}
+
+.btn.btn-active:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+  box-shadow: 0 4px 14px rgba(196, 35, 52, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+}
+
+.btn-loading {
+  position: relative;
+  cursor: wait !important;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--color-surface-white);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

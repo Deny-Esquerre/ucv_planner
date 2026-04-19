@@ -1,0 +1,235 @@
+.split-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+/* --- LEFT SECTION: LOGIN BLOCK --- */
+.login-section {
+  flex: 1; /* Mitad exacta */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  z-index: 10;
+  background-color: #ffffff;
+}
+
+.login-block {
+  width: 100%;
+  max-width: 320px; /* Mucho más pequeño */
+  background: transparent;
+  padding: 0; 
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-brand-badge {
+  align-self: center; /* Centrado con el login */
+  display: flex;
+  align-items: center;
+  background-color: var(--color-primary); /* Rojo UCV */
+  padding: 10px 24px; /* Bloque más grande */
+  border-radius: 8px; 
+  margin-bottom: 20px; /* Reducido */
+  box-shadow: 0 6px 16px rgba(196, 35, 52, 0.3);
+}
+
+.badge-icon {
+  color: #ffffff;
+  margin-right: 10px;
+}
+
+.badge-text {
+  color: #ffffff;
+  font-size: 16px; /* Letra más grande */
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.login-titles {
+  margin-bottom: 24px; /* Pequeño margen entre el bloque de texto y el primer input */
+  text-align: center; /* Alineado al centro para que todo fluya bien */
+}
+
+.login-titles h1 {
+  color: var(--color-surface-base);
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 8px; /* Pequeño margen entre título y párrafo */
+  letter-spacing: -0.5px;
+}
+
+.login-titles p {
+  color: #627d98;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.login-footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: #627d98;
+  padding-top: 16px;
+}
+
+.login-footer a {
+  color: var(--color-surface-base);
+  font-weight: 600;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+.login-footer a:hover {
+  color: var(--color-primary);
+}
+
+.login-copyright {
+  position: absolute;
+  bottom: 16px;
+  font-size: 11px;
+  color: #9aa5b1;
+}
+
+/* --- RIGHT SECTION: HERO IMAGE --- */
+.hero-section {
+  flex: 1; /* Mitad exacta (estructuralmente) */
+  position: relative;
+  display: none; 
+  overflow: hidden;
+  margin: 20px 20px 20px 0; /* Márgenes para que flote como una tarjeta */
+  border-radius: 24px; /* Bordes muy redondeados para que no se vea como un bloque rígido */
+  box-shadow: 0 24px 48px rgba(0, 40, 85, 0.12); /* Sombra elegante */
+  height: calc(100vh - 40px); /* Respetar la altura con los márgenes para no generar scroll */
+}
+
+@media (min-width: 900px) {
+  .hero-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+}
+
+.hero-background-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out, transform 10s ease-out;
+  transform: scale(1);
+}
+
+.hero-background-image.active {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.hero-overlay-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 40, 85, 0.85) 0%, rgba(0, 20, 45, 0.95) 100%);
+  backdrop-filter: blur(2px);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.hero-text-wrapper {
+  margin-top: auto;
+  margin-bottom: 30px;
+}
+
+.hero-title {
+  color: #ffffff;
+  font-size: 2.2rem;
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.hero-title span {
+  font-weight: 800;
+  background: linear-gradient(90deg, #ffffff, #b3cde0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-description {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 15px;
+  line-height: 1.5;
+  margin-top: 16px;
+  max-width: 90%;
+  font-weight: 400;
+  animation: fadeInUp 0.8s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+.slider-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: fadeInUp 1s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+.slider-progress-bars {
+  display: flex;
+  gap: 6px;
+}
+
+.progress-bar {
+  height: 3px;
+  width: 32px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar.active {
+  width: 48px;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background-color: #ffffff;
+  transform-origin: left;
+  animation: progressLoad 5s linear infinite;
+}
+
+.slider-label {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes progressLoad {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
